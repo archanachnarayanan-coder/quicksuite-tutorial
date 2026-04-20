@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Suite Tutorial | Module-based guides for Amazon Quick</title>
+    <style>/* Quick Suite Tutorial — step-by-step modules */
+:root {
+    --bg-dark: #0d1117;
+    --bg-card: #161b22;
+    --bg-elevated: #21262d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-orange: #ff7b33;
+    --accent-orange-dim: rgba(255, 123, 51, 0.15);
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --border: #30363d;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.logo-accent {
+    color: var(--accent-orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.nav-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 1.5rem 4rem;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 123, 51, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 123, 51, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-orange);
+    top: -100px;
+    right: -100px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-blue);
+    bottom: -50px;
+    left: -50px;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 700px;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    background: var(--accent-orange-dim);
+    color: var(--accent-orange);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+    background: var(--accent-orange);
+    color: #0d1117;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 123, 51, 0.35);
+}
+
+/* Sections */
+.section {
+    padding: 5rem 1.5rem;
+}
+
+.section-dark {
+    background: var(--bg-card);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.section-intro {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 640px;
+}
+
+/* Overview */
+.overview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.overview-card .lead {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.overview-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.feature-pill {
+    padding: 0.5rem 1rem;
+    background: var(--accent-orange-dim);
+    color: var(--accent-orange);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 100px;
+}
+
+/* Capabilities */
+.capability-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.capability-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.capability-card:hover {
+    border-color: var(--accent-orange);
+    transform: translateY(-2px);
+}
+
+.capability-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.capability-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.capability-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.capability-list {
+    list-style: none;
+}
+
+.capability-list li {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 0.35rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.capability-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-orange);
+    font-weight: 600;
+}
+
+/* Foundation */
+.foundation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.foundation-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.foundation-item h4 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-orange);
+}
+
+.foundation-item p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* CTA */
+.section-cta {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+}
+
+.cta-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.cta-card {
+    display: block;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.cta-card:hover {
+    border-color: var(--accent-orange);
+    transform: translateY(-4px);
+}
+
+.cta-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.cta-card h4 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.cta-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.key-takeaways {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+}
+
+.key-takeaways h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.key-takeaways ul {
+    list-style: none;
+}
+
+.key-takeaways li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.key-takeaways li strong {
+    color: var(--text-primary);
+}
+
+/* Footer */
+.footer {
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--accent-orange);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Module cards */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.module-card:hover {
+  border-color: var(--accent-orange);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.module-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.module-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.module-btn {
+  background: var(--accent-orange-dim);
+  color: var(--accent-orange);
+  border: 1px solid var(--accent-orange);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.module-btn:hover {
+  background: var(--accent-orange);
+  color: var(--bg-dark);
+}
+
+/* Module view */
+.module-view {
+  padding: 6rem 1.5rem 4rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.module-view.hidden {
+  display: none;
+}
+
+.module-view-header {
+  margin-bottom: 2rem;
+}
+
+.back-to-modules {
+  background: none;
+  border: none;
+  color: var(--accent-orange);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.back-to-modules:hover {
+  text-decoration: underline;
+}
+
+.module-view-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.module-view-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  line-height: 1.7;
+}
+
+.module-view-content h3 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.module-view-content h3:first-child {
+  margin-top: 0;
+}
+
+.module-view-content p,
+.module-view-content li {
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.module-view-content ul,
+.module-view-content ol {
+  margin: 0.5rem 0 1rem 1.5rem;
+}
+
+.module-view-content a {
+  color: var(--accent-orange);
+  text-decoration: none;
+}
+
+.module-view-content a:hover {
+  text-decoration: underline;
+}
+
+/* Media blocks: videos and screenshots */
+.module-view-content .media-block {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Clickable video link (opens YouTube - avoids Error 153) */
+.module-view-content .video-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.module-view-content .video-link:hover .play-btn {
+  background: var(--accent-orange);
+  transform: scale(1.05);
+}
+
+.module-view-content .video-link .module-thumbnail {
+  width: 100%;
+  display: block;
+  margin: 0;
+}
+
+.module-view-content .video-link .play-btn {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.module-view-content .video-embed {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.module-view-content .video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Video link (replaces embed to avoid YouTube Error 153) */
+.module-view-content .video-link {
+  display: block;
+  position: relative;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.module-view-content .video-link:hover .play-btn {
+  background: var(--accent-orange);
+  transform: scale(1.05);
+}
+
+.module-view-content .video-link .play-btn {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.module-view-content .module-thumbnail {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+  display: block;
+}
+
+.module-view-content .media-caption {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.module-view-content .doc-intro {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.module-view-content ul.doc-links {
+  list-style: disc;
+  margin: 0.25rem 0 1.25rem 1.25rem;
+  padding: 0;
+}
+
+.module-view-content ul.doc-links li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.module-view-content ul.doc-links li a {
+  color: var(--accent-orange);
+  font-weight: 500;
+}
+
+/* Video link: clickable thumbnail opens YouTube (avoids embed Error 153) */
+.module-view-content .video-link {
+  display: block;
+  position: relative;
+  max-width: 600px;
+  margin: 1rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.module-view-content .video-link:hover {
+  border-color: var(--accent-orange);
+}
+
+.module-view-content .video-link .module-thumbnail {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+
+.module-view-content .video-link .play-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 0.5rem 1rem;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.module-view-content .video-link:hover .play-btn {
+  background: var(--accent-orange);
+  color: var(--bg-dark);
+}
+
+body.module-view-active .hero,
+body.module-view-active #modules {
+  display: none;
+}
+
+body.module-view-active .module-view {
+  display: block !important;
+  padding-top: 6rem;
+}
+
+.module-card.completed::after {
+  content: ' ✓';
+  color: var(--accent-green);
+}
+
+/* Search */
+.search-wrap {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto 1.5rem;
+}
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus {
+  border-color: var(--accent-orange);
+}
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+.search-wrap .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.search-results-msg {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.search-results-msg.no-results {
+  color: var(--accent-orange);
+}
+
+/* Resource cards */
+.resource-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.resource-card {
+  display: block;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.resource-card:hover {
+  border-color: var(--accent-orange);
+  transform: translateY(-3px);
+}
+
+.resource-icon {
+  font-size: 1.75rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.resource-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.resource-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links.active {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-card);
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 6rem 1rem 3rem;
+    }
+
+    .section {
+        padding: 3rem 1rem;
+    }
+}
+</style>
+    
+    
+    
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Quick Suite <span class="logo-accent">Tutorial</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#modules">Tutorials</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-bg">
+                <div class="grid-pattern"></div>
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-badge">Agentic AI</span>
+                <h1>Amazon Quick Suite</h1>
+                <p class="hero-subtitle">Step-by-step tutorials for every major capability of the AI-powered Amazon Quick Suite workspace—aligned with AWS documentation and official videos.</p>
+                <a href="#modules" class="btn btn-primary">Browse tutorials</a>
+            </div>
+        </section>
+
+        <section id="modules" class="section">
+            <div class="container">
+                <h2 class="section-title">Tutorial modules</h2>
+                <p class="section-intro">Each topic matches a Quick Suite capability. Open a module for the walkthrough, documentation links, and matching AWS videos.</p>
+                <div class="search-wrap">
+                    <input type="search" id="module-search" class="search-input" placeholder="Search topics or keywords..." aria-label="Search tutorials">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <p id="search-results-msg" class="search-results-msg" style="display:none;"></p>
+                <div class="module-grid" id="module-grid">
+                    <article class="module-card" data-module="0">
+                        <h3>Introduction & Overview</h3>
+                        <p>What is Quick Suite, key benefits, and how it works.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="1">
+                        <h3>Quick Index</h3>
+                        <p>Unified knowledge foundation and data consolidation.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="2">
+                        <h3>Quick Research</h3>
+                        <p>AI-powered research with citations and evidence trails.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="3">
+                        <h3>Quick Sight</h3>
+                        <p>AI-powered business intelligence and analytics.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="4">
+                        <h3>Quick Flows</h3>
+                        <p>Simple automations for routine tasks—no coding required.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="5">
+                        <h3>Quick Automate</h3>
+                        <p>Enterprise-scale process automation with AI agents.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="6">
+                        <h3>Spaces</h3>
+                        <p>Curated data and actions for contextual experiences.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="7">
+                        <h3>Chat Agents</h3>
+                        <p>Conversational AI to interact with data and workflows.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="8">
+                        <h3>Integrations & Security</h3>
+                        <p>Connect apps, SSO, and enterprise controls.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                    <article class="module-card" data-module="9">
+                        <h3>Getting Started</h3>
+                        <p>Regions, setup, and next steps.</p>
+                        <button class="module-btn">Open tutorial →</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div id="module-view" class="module-view hidden">
+            <div class="module-view-header">
+                <button class="back-to-modules" aria-label="Back to tutorials">← Back to tutorials</button>
+                <h2 class="module-view-title"></h2>
+            </div>
+            <div class="module-view-content"></div>
+        </div>
+
+        <section id="resources" class="section section-dark">
+            <div class="container">
+                <h2 class="section-title">Official Resources</h2>
+                <div class="resource-cards">
+                    <a href="https://aws.amazon.com/quicksuite/getting-started/" target="_blank" rel="noopener" class="resource-card">
+                        <span class="resource-icon">🚀</span>
+                        <h4>Getting Started</h4>
+                        <p>Set up Quick Suite and connect your data</p>
+                    </a>
+                    <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener" class="resource-card">
+                        <span class="resource-icon">📖</span>
+                        <h4>Documentation</h4>
+                        <p>Full user guide and API reference</p>
+                    </a>
+                    <a href="https://aws.amazon.com/quicksuite/" target="_blank" rel="noopener" class="resource-card">
+                        <span class="resource-icon">🌐</span>
+                        <h4>Official Site</h4>
+                        <p>Amazon Quick Suite product page</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>Quick Suite Tutorial</strong> — unofficial educational resource for <strong>Amazon Quick Suite</strong> (AWS). Summaries align with public AWS documentation and official videos; not an AWS site.</p>
+        </div>
+    </footer>
+
+    <script>
+// Quick Suite Tutorial — module summaries aligned with the Amazon Quick User Guide; each module lists official docs and AWS YouTube videos.
+const MODULES = [
+  {
+    id: 0,
+    title: "Introduction & Overview",
+    content: `
+      <h3>What is Amazon Quick Suite?</h3>
+      <p>Amazon Quick Suite (also known as Amazon Quick) is an <strong>agentic AI-powered digital workspace</strong> that gives business users a set of AI teammates to quickly answer questions at work and turn those answers into action.</p>
+      
+      <h3>The Problem It Solves</h3>
+      <p>Business users often need to gather data across multiple applications—pulling customer details, checking performance metrics, reviewing internal product information, and performing competitive intelligence. This fragmented process requires consultation with specialized teams and is often repeated regularly, reducing efficiency and leading to incomplete insights.</p>
+      
+      <h3>How Quick Suite Helps</h3>
+      <p>Instead of switching between multiple applications, Quick Suite brings AI-powered research, business intelligence, and automation into a <strong>single workspace</strong>. You can:</p>
+      <ul>
+        <li><strong>Analyze data</strong> through natural language queries</li>
+        <li><strong>Find critical information</strong> across enterprise and external sources in minutes</li>
+        <li><strong>Automate processes</strong> from simple tasks to complex multi-department workflows</li>
+      </ul>
+      
+      <h3>Key Capabilities at a Glance</h3>
+      <ul>
+        <li><strong>Quick Index</strong> — Connects and contextualizes organizational data into a single repository</li>
+        <li><strong>Quick Research</strong> — AI-powered research combining org data with internal and external data</li>
+        <li><strong>Quick Flows</strong> — Simple automations for day-to-day tasks</li>
+        <li><strong>Quick Automate</strong> — Multi-step agentic automations for complex business processes</li>
+        <li><strong>Quick Sight</strong> — AI-powered business intelligence and analytics</li>
+      </ul>
+      
+      <h3>Foundational Features</h3>
+      <p><strong>Spaces</strong> — Curated sets of data and actions for contextual experiences. <strong>Chat agents</strong> — Conversational AI to interact with capabilities in natural language. <strong>Custom chat agents</strong> can be restricted to specific spaces, data, flows, or behavioral characteristics.</p>
+      
+      <h3>See Quick Suite in Action</h3>
+      <div class="media-block">
+        <p>Official AWS overview of the agentic workspace (Quick Sight, Flows, Automate, Index, Research):</p>
+        <a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/duccb_K1seQ/hqdefault.jpg" alt="Introducing Amazon Quick Suite — Your agentic teammate (AWS)" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Introducing Amazon Quick Suite | Your agentic teammate — Amazon Web Services</p>
+        <p><a href="https://aws.amazon.com/quicksuite/" target="_blank" rel="noopener">Amazon Quick Suite product page</a> — Overview and features on AWS</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Content in this module aligns with the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener">Amazon Quick User Guide</a>. Start with these topics:</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html" target="_blank" rel="noopener">What is Amazon Quick?</a> — Product overview, benefits, personas, and availability</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/how-quicksuite-works.html" target="_blank" rel="noopener">How Amazon Quick works</a> — Quick Sight, Flows, Automate, Index, Research, agents, and spaces</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/quicksight-terminology.html" target="_blank" rel="noopener">Key concepts and terminology</a> — Terms used across Quick Suite</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/setting-up.html" target="_blank" rel="noopener">Setting up Amazon Quick</a> — Subscribe and configure Quick for your organization</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html" target="_blank" rel="noopener">Regions and endpoints</a> — Where Quick is available</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener">Introducing Amazon Quick Suite | Your agentic teammate</a> — Platform overview (matches this introduction)</li>
+      </ul>
+    `
+  },
+  {
+    id: 1,
+    title: "Quick Index",
+    content: `
+      <h3>What is Quick Index?</h3>
+      <p>Quick Index creates a <strong>secure, searchable repository</strong> that consolidates documents, files, and application data. It transforms how organizations build intelligent applications by securely consolidating enterprise documents, files, and application data into a unified repository.</p>
+      
+      <h3>How It Works</h3>
+      <p>As a foundational component of Quick Suite, Quick Index operates in the background to bring together all your data—from databases and data warehouses to documents and email. This creates a single, intelligent knowledge base that makes AI responses more accurate and reduces time spent searching for information.</p>
+      
+      <h3>Key Features</h3>
+      <ul>
+        <li><strong>Unified search</strong> — One search across uploaded documents, meeting notes, project files, and reference materials</li>
+        <li><strong>Enterprise permissions</strong> — Preserves your organization's permissions and security protocols</li>
+        <li><strong>Automatic indexing</strong> — Any uploaded files or unstructured data are automatically indexed and prepared</li>
+      </ul>
+      
+      <h3>Integrations</h3>
+      <p>Quick Index integrates with data from Microsoft OneDrive, SharePoint, Google Drive, Amazon S3, Snowflake, and other enterprise data sources. ISVs can integrate with Quick Index to provide customers with accurate, relevant insights from their complete data landscape.</p>
+      
+      <h3>For ISVs</h3>
+      <p>ISVs can integrate with Quick Index to eliminate complex authentication management while gaining access to comprehensive enterprise information. Instead of weeks spent integrating multiple data sources, ISVs can dramatically reduce development costs and time-to-market.</p>
+      
+      <h3>Watch: Introducing Quick Index</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=Hqyq-0qk_Eo" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/Hqyq-0qk_Eo/hqdefault.jpg" alt="Introducing Quick Index — Create a comprehensive data repository (AWS)" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Introducing Quick Index | Create a comprehensive data repository — Amazon Web Services</p>
+        <p><a href="https://aws.amazon.com/quicksuite/" target="_blank" rel="noopener">Amazon Quick Suite</a> — Product hub on AWS</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Quick Index powers knowledge bases and indexed content used by chat and agents. See the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener">Amazon Quick User Guide</a> for full details.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/knowledge-base-integrations.html" target="_blank" rel="noopener">Knowledge bases in Amazon Quick</a> — Connect repositories (Drive, SharePoint, S3, and more)</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/qbiz-indexes-overview.html" target="_blank" rel="noopener">Overview of indexes in Amazon Quick</a> — How indexes support retrieval and Q&amp;A</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/manage-data-capacity.html" target="_blank" rel="noopener">Managing index and data capacity</a> — Capacity planning for Quick Index</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/topics-index.html" target="_blank" rel="noopener">Refreshing Quick Sight topic indexes</a> — Topic indexes for natural language in Quick Sight</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=Hqyq-0qk_Eo" target="_blank" rel="noopener">Introducing Quick Index | Create a comprehensive data repository</a> — Matches this module</li>
+      </ul>
+    `
+  },
+  {
+    id: 2,
+    title: "Quick Research",
+    content: `
+      <h3>What is Quick Research?</h3>
+      <p>Quick Research is an <strong>AI-powered research agent</strong> that combines your organization's internal knowledge with data from the public internet and specialized datasets to deliver expert-level insights in a fraction of the time traditionally taken.</p>
+      
+      <h3>How to Get Started</h3>
+      <ol>
+        <li>Define your research objective in natural language</li>
+        <li>Select research materials from web search, file uploads, or Quick data</li>
+        <li>Select "Create plan" to generate a tailored research plan</li>
+        <li>Review the plan and select "Start researching" to begin</li>
+      </ol>
+      
+      <h3>What Makes It Different</h3>
+      <p>Quick Research provides a structured, AI-guided approach that emphasizes accuracy and depth. It creates customized research plans, tracks your progress, validates sources, and generates professional reports with evidence-based insights. Insights are traceable to their original sources, providing clear evidence trails.</p>
+      
+      <h3>File Support</h3>
+      <p>You can upload files in <strong>.pdf, .txt, .doc, .xls, and .csv</strong> formats. Each file must be under 25 MB, and you can upload up to 20 files per research project. For additional formats (audio, video, PowerPoint), use Spaces to organize documents before starting research.</p>
+      
+      <h3>Organization Data</h3>
+      <p>Quick Research integrates with your organization's data—files in SharePoint, OneDrive, Google Drive, or S3. You can access this data alongside web search and uploaded documents for comprehensive research.</p>
+      
+      <h3>Customization</h3>
+      <ul>
+        <li><strong>Research plans</strong> — Review and revise the initial plan based on suggestions</li>
+        <li><strong>Reports</strong> — Tailor summaries for different audiences (e.g., 2-page for leadership, 6-page for stakeholders)</li>
+        <li><strong>Output format</strong> — Customize based on your needs</li>
+      </ul>
+      
+      <h3>Tips for Effective Research</h3>
+      <p>Be specific and detailed in your research objective. Include requirements, constraints, geographic regions (if relevant), and focus areas. Focused, relevant resources produce better insights than adding too many materials.</p>
+      
+      <h3>Collaboration</h3>
+      <p>Share your research with team members using the Share button. Download results and share with stakeholders using various export options.</p>
+      
+      <h3>Watch: Create a Plan with Quick Research</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=5vHLxCMwvh4" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/5vHLxCMwvh4/hqdefault.jpg" alt="Create a Plan with Quick Research" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Create a Plan with Quick Research — Official AWS getting started video</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Follow the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-research.html" target="_blank" rel="noopener">Using Amazon Quick Research</a> guide for procedures, limits, and best practices.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-research.html" target="_blank" rel="noopener">Using Amazon Quick Research</a> — End-to-end research workflows, sources, and reports</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/how-quicksuite-works.html" target="_blank" rel="noopener">How Amazon Quick works</a> — Where deep research fits in the platform</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/managing-spaces.html" target="_blank" rel="noopener">Managing spaces</a> — Organize files and data for research projects</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=5vHLxCMwvh4" target="_blank" rel="noopener">Create a plan with Quick Research</a> — Official getting started</li>
+      </ul>
+    `
+  },
+  {
+    id: 3,
+    title: "Quick Sight",
+    content: `
+      <h3>What is Quick Sight?</h3>
+      <p>Quick Sight delivers <strong>AI-powered business intelligence</strong> that transforms data into strategic insights for everyone, enabling faster decisions and better business outcomes through unified intelligence, actionable analytics, and democratized data access.</p>
+      
+      <h3>Relationship to Amazon QuickSight</h3>
+      <p>Quick Sight is the evolution of Amazon QuickSight. The core BI functionality (dashboards, visualizations, embedded analytics) remains largely the same, but Quick Sight is now part of a unified experience where users get access to Quick Research, Quick Flows, Quick Automate, Quick Index, and advanced conversational AI—all without switching products.</p>
+      
+      <h3>Creating an Analysis</h3>
+      <ol>
+        <li>Quick Sight discovers data in AWS data repositories within your account</li>
+        <li>Point Quick Sight to a discovered data source, or provide connection details for external sources</li>
+        <li>Select a table and start analyzing, or upload spreadsheets and CSV files</li>
+        <li>Select data fields or drag them onto the visual canvas—Quick Sight automatically selects appropriate visualizations</li>
+      </ol>
+      
+      <h3>AutoGraph Technology</h3>
+      <p>Quick Sight uses <strong>AutoGraph</strong> to select the most appropriate visualizations based on data properties like cardinality and data type. Visualization types are chosen to best reveal data and relationships.</p>
+      
+      <h3>Visualization Types</h3>
+      <ul>
+        <li><strong>Comparison & distribution</strong> — Bar charts, pie graphs, tree maps</li>
+        <li><strong>Changes over time</strong> — Line graphs, area line charts</li>
+        <li><strong>Correlation</strong> — Scatter plots, heat maps</li>
+        <li><strong>Tabular</strong> — Pivot tables</li>
+      </ul>
+      <p>Highcharts support enables custom visualizations (sunburst, network graphs, 3D charts).</p>
+      
+      <h3>Dashboards</h3>
+      <p>Compose a dashboard within an analysis by arranging visualizations, then publish to your organization. With an Enterprise license, use natural language prompts to build dashboards in minutes instead of hours.</p>
+      
+      <h3>Calculations</h3>
+      <p>Perform arithmetic, comparison, conditional (if/then), date, numeric, and string calculations.</p>
+      
+      <h3>Sharing</h3>
+      <p>Share analyses, dashboards, or data stories using the share icon—select recipients, permission levels, and options before sharing.</p>
+      
+      <h3>Watch: Amazon Q in Quick Sight Demo</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=CFBlREfSItc" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/CFBlREfSItc/hqdefault.jpg" alt="Amazon Q in QuickSight Hands-On Demo" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Amazon Q in QuickSight: Hands-On Demo for Generative BI and Real-Time Insights — Official AWS video</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Quick Sight is the BI and visualization capability inside Amazon Quick. See the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener">Amazon Quick User Guide</a> and these Quick Sight topics:</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/quick-sight-getting-started.html" target="_blank" rel="noopener">Getting started with Amazon Quick Sight</a> — First steps with analyses and dashboards</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/creating-an-analysis.html" target="_blank" rel="noopener">Starting an analysis in Quick Sight</a> — Create analyses from datasets</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/working-with-data.html" target="_blank" rel="noopener">Connecting to data in Amazon Quick Sight</a> — Data sources, datasets, and preparation</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/working-with-visuals.html" target="_blank" rel="noopener">Visualizing data in Amazon Quick Sight</a> — Charts, tables, and stories</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/working-with-an-analysis.html" target="_blank" rel="noopener">Working with an analysis</a> — Edit, publish, and share</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/gen-bi-improve-qa-accuracy-with-custom-instructions.html" target="_blank" rel="noopener">Generative BI: custom instructions</a> — Improve Q&amp;A accuracy in Quick Sight</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=CFBlREfSItc" target="_blank" rel="noopener">Amazon Q in Quick Sight — hands-on demo</a> — Generative BI and real-time insights</li>
+      </ul>
+    `
+  },
+  {
+    id: 4,
+    title: "Quick Flows",
+    content: `
+      <h3>What is Quick Flows?</h3>
+      <p>Quick Flows empowers users to create <strong>workflows for routine tasks using simple natural language</strong>, without requiring any technical skills. Describe the workflow you want in your own words and get started.</p>
+      
+      <h3>Key Features</h3>
+      <ul>
+        <li>Creates multi-step flows from straightforward business requirements</li>
+        <li>Includes input steps, reasoning groups (AI-powered processing), and output steps</li>
+        <li>Direct execution of actions in popular third-party business applications without switching platforms</li>
+        <li>Share workflows with one click to coworkers and teams</li>
+      </ul>
+      
+      <h3>Web Search in Quick Flows</h3>
+      <p>Web search allows you to get live data from the internet and run browser tasks right from Quick Flows. It pulls real-time updates from web sources and uses an AI-powered UI agent to handle browser tasks like navigating websites, filling out forms, and capturing data.</p>
+      
+      <h3>The UI Agent</h3>
+      <p>The UI agent enables user interactions with websites and web applications. It can:</p>
+      <ul>
+        <li>Navigate to specific pages, scroll, click buttons</li>
+        <li>Enter text into forms, select options from drop-downs</li>
+        <li>Extract data</li>
+        <li>Navigate and perform tasks across multiple websites</li>
+      </ul>
+      <p>Simply add UI agent steps to your flows and describe in natural language what you want done—no API integration or programming skills required.</p>
+      
+      <h3>Execution</h3>
+      <p>Open flows from the library or invoke them from chat. Provide inputs, then chat with the agent to refine outputs and customize results.</p>
+      
+      <h3>Watch: Quick Flows in Action</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=ki_MHsn0HqI" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/ki_MHsn0HqI/hqdefault.jpg" alt="Automate Tasks with Quick Flows" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Automate Tasks with Quick Flows — Create workflows using natural language</p>
+        <p><strong>Also see:</strong> <a href="https://www.youtube.com/watch?v=nUUS3iYUQi0" target="_blank" rel="noopener">Introducing Amazon Quick Flows</a> — Overview of creating workflows for routine tasks</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Use the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-flows.html" target="_blank" rel="noopener">Quick Flows</a> documentation for step types, sharing, and integrations.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-flows.html" target="_blank" rel="noopener">Using Amazon Quick Flows</a> — What flows are and how to use them</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/creating-flows.html" target="_blank" rel="noopener">Creating flows</a> — Natural language, editor, and templates</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/creating-and-managing-flows.html" target="_blank" rel="noopener">Creating and managing flows</a> — Library, versions, and ownership</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/running-and-integrating-flows.html" target="_blank" rel="noopener">Running and integrating flows</a> — Execution modes and chat</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/sharing-flows.html" target="_blank" rel="noopener">Sharing flows</a> — Share with users and groups</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/invoking-flows-in-my-assistant.html" target="_blank" rel="noopener">Invoking flows in My Assistant</a> — Run flows from chat</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=ki_MHsn0HqI" target="_blank" rel="noopener">Automate tasks with Quick Flows</a></li>
+        <li><a href="https://www.youtube.com/watch?v=nUUS3iYUQi0" target="_blank" rel="noopener">Introducing Amazon Quick Flows</a></li>
+      </ul>
+    `
+  },
+  {
+    id: 5,
+    title: "Quick Automate",
+    content: `
+      <h3>What is Quick Automate?</h3>
+      <p>Quick Automate transforms <strong>complex business processes into intelligent, adaptive automations</strong> using specialized AI agents. Organizations can create, modify, and scale automations that span multiple applications, data sources, and departments.</p>
+      
+      <h3>When to Use Quick Automate vs Quick Flows</h3>
+      <p>While Quick Flows handles straightforward workflows, Quick Automate is designed for <strong>complex processes</strong> like customer onboarding, procurement automations, or compliance procedures—involving multiple approval steps, system integrations, and cross-departmental coordination.</p>
+      
+      <h3>Creating Automations</h3>
+      <ul>
+        <li><strong>Visual designer</strong> — Drag and drop, configure actions</li>
+        <li><strong>Natural language</strong> — Use existing process documentation or chat to describe what you want</li>
+      </ul>
+      
+      <h3>Key User Roles</h3>
+      <ul>
+        <li><strong>Viewer</strong> — Submit ideas, interact with human-in-the-loop tasks, access monitoring dashboards</li>
+        <li><strong>Contributor</strong> — Build, test, and deploy automations</li>
+        <li><strong>Owner</strong> — Control automation access to systems, manage integrations and credentials, manage user access</li>
+      </ul>
+      
+      <h3>Automation Groups</h3>
+      <p>Organize assets and define shared access to connectors and credentials. Establish isolated environments for each department or team. Roles within Automation Groups have restrictions based on Quick subscription license and user roles.</p>
+      
+      <h3>Third-Party Actions</h3>
+      <p>Connect automations with external services via pre-built connectors (e.g., Microsoft Exchange, Jira).</p>
+      
+      <h3>UI Agent</h3>
+      <p>The UI agent understands natural language to perform complex browser actions—navigate websites, click, type, read data, and produce structured outputs for downstream automation steps.</p>
+      
+      <h3>Human-in-the-Loop</h3>
+      <p>Route specific tasks or agent suggestions to users or groups for review, input, approval, or exception handling before continuing the workflow.</p>
+      
+      <h3>Monitoring</h3>
+      <p>The Performance tab provides success rates, hours saved, common exceptions, rate of human involvement, and duration tracking.</p>
+      
+      <h3>Watch: Introducing Quick Automate</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=lyNI-bCrpP4" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/lyNI-bCrpP4/hqdefault.jpg" alt="Introducing Amazon Quick Automate — Automate complex processes (AWS)" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Introducing Amazon Quick Automate | Automate complex processes — Amazon Web Services</p>
+        <p><a href="https://aws.amazon.com/quick/automate/" target="_blank" rel="noopener">Quick Automate on AWS</a> — Product overview</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">See <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-automate.html" target="_blank" rel="noopener">Using Amazon Quick Automate</a> for roles, automation groups, and monitoring.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-amazon-quick-automate.html" target="_blank" rel="noopener">Using Amazon Quick Automate</a> — Complex process automation with agents</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/how-quicksuite-works.html" target="_blank" rel="noopener">How Amazon Quick works</a> — Quick Automate vs Quick Flows in context</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/integration-workflows.html" target="_blank" rel="noopener">Integration workflows</a> — Connect systems in automations</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=lyNI-bCrpP4" target="_blank" rel="noopener">Introducing Amazon Quick Automate | Automate complex processes</a> — Matches this module</li>
+      </ul>
+    `
+  },
+  {
+    id: 6,
+    title: "Spaces",
+    content: `
+      <h3>What are Spaces?</h3>
+      <p>Spaces provide a straightforward way for business users to add their own context by uploading files or connecting to specific datasets and repositories for their work or a particular function.</p>
+      
+      <h3>Use Cases</h3>
+      <ul>
+        <li><strong>Quarterly planning</strong> — Budget spreadsheets, market research reports, strategic planning documents</li>
+        <li><strong>Product launch</strong> — Connect to project management systems and customer feedback databases</li>
+        <li><strong>Team-specific workflows</strong> — Curated data and actions for specific teams</li>
+      </ul>
+      
+      <h3>Key Characteristics</h3>
+      <ul>
+        <li>A curated set of data and actions defining a highly contextualized experience</li>
+        <li>Scale from personal use to enterprise-wide deployment</li>
+        <li>Maintain access permissions</li>
+        <li>Seamless integration with Quick Suite capabilities (Research, Flows, etc.)</li>
+      </ul>
+      
+      <h3>File Support in Spaces</h3>
+      <p>Spaces supports additional file formats beyond Quick Research's native support—including audio, video, and PowerPoint—so you can organize diverse research materials before starting a project.</p>
+      
+      <h3>Spaces and the Quick workspace</h3>
+      <div class="media-block">
+        <p>AWS does not publish a standalone “Spaces-only” tutorial video; this official suite overview shows how teams collaborate in the agentic workspace (including spaces, knowledge, and chat):</p>
+        <a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/duccb_K1seQ/hqdefault.jpg" alt="Introducing Amazon Quick Suite — collaborative workspace (AWS)" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Introducing Amazon Quick Suite | Your agentic teammate — context for spaces and collaboration</p>
+        <p><a href="https://aws.amazon.com/quick/spaces/" target="_blank" rel="noopener">Spaces on AWS</a> — Product overview</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Spaces organize knowledge for teams and ground chat agents. Full guide: <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/managing-spaces.html" target="_blank" rel="noopener">Managing spaces</a>.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/managing-spaces.html" target="_blank" rel="noopener">Managing a space</a> — Create, edit, share, and delete spaces</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/how-quicksuite-works.html" target="_blank" rel="noopener">How Amazon Quick works</a> — Spaces and folders for collaboration</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html" target="_blank" rel="noopener">Chat in Amazon Quick</a> — Ask questions in the context of a space</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener">Introducing Amazon Quick Suite | Your agentic teammate</a> — Workspace and collaboration context for spaces</li>
+      </ul>
+    `
+  },
+  {
+    id: 7,
+    title: "Chat Agents",
+    content: `
+      <h3>Default Chat Agent</h3>
+      <p>Quick Suite includes a <strong>built-in conversational agent</strong> (My Assistant) that helps users interact with all capabilities in natural language. Ask questions across your data and get answers without mastering every screen in the console.</p>
+      
+      <h3>Custom Chat Agents</h3>
+      <p>Create custom agents by:</p>
+      <ul>
+        <li>Restricting to a certain space or set of data</li>
+        <li>Limiting to specific flows</li>
+        <li>Specifying behavioral characteristics to improve relevance, context, and specificity of responses</li>
+      </ul>
+      
+      <h3>Example Use Cases</h3>
+      <ul>
+        <li><strong>Sales agent</strong> — Connected to product catalog and pricing data in a space</li>
+        <li><strong>Compliance agent</strong> — Configured with regulatory requirements and approval actions</li>
+        <li><strong>Department-specific agents</strong> — Tailored for particular teams or use cases</li>
+      </ul>
+      
+      <h3>Extensions</h3>
+      <p>Administrators can enable Quick chat agent capabilities in:</p>
+      <ul>
+        <li>Google Chrome, Microsoft Edge, Mozilla Firefox</li>
+        <li>Outlook for Microsoft 365</li>
+        <li>Word for Microsoft 365</li>
+        <li>Microsoft Teams</li>
+      </ul>
+      
+      <h3>Chat, My Assistant, and flows</h3>
+      <div class="media-block">
+        <p>This official “Getting Started with Amazon Quick Suite” video shows how to work from the assistant and run Quick Flows—typical chat and automation entry points:</p>
+        <a href="https://www.youtube.com/watch?v=ki_MHsn0HqI" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/ki_MHsn0HqI/hqdefault.jpg" alt="Automate tasks with Quick Flows — Getting Started with Amazon Quick Suite (AWS)" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Automate tasks with Quick Flows | Getting Started with Amazon Quick Suite — Amazon Web Services</p>
+        <p><a href="https://aws.amazon.com/quick/chat-agents/" target="_blank" rel="noopener">Chat agents on AWS</a> — Product overview</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Covers the default assistant, custom agents, and chat UX. Start with <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html" target="_blank" rel="noopener">Using chat in Amazon Quick</a>.</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html" target="_blank" rel="noopener">Ask questions and explore data with chat</a> — Chat features, agents, and file upload</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/default-assistant.html" target="_blank" rel="noopener">System chat agent (My Assistant)</a> — Default agent behavior</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/working-with-agents.html" target="_blank" rel="noopener">Create and deploy custom chat agents</a> — Configure agents, tools, and sharing</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/invoking-flows-in-my-assistant.html" target="_blank" rel="noopener">Invoking flows in My Assistant</a> — Run flows from chat</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=ki_MHsn0HqI" target="_blank" rel="noopener">Automate tasks with Quick Flows | Getting Started with Amazon Quick Suite</a> — Assistant and flows (chat entry points)</li>
+        <li><a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener">Introducing Amazon Quick Suite | Your agentic teammate</a> — Full workspace and agent overview</li>
+      </ul>
+    `
+  },
+  {
+    id: 8,
+    title: "Integrations & Security",
+    content: `
+      <h3>Data Integrations</h3>
+      <p>Quick has data integrations with several external applications:</p>
+      <ul>
+        <li><strong>Content repositories</strong> — Microsoft OneDrive, SharePoint, Google Drive, Amazon S3</li>
+        <li>Makes it easy to synchronize data from multiple content repositories with Quick Index</li>
+      </ul>
+      
+      <h3>Action Integrations</h3>
+      <p>Quick connects with external applications for taking action:</p>
+      <ul>
+        <li><strong>ServiceNow</strong> — Create tickets</li>
+        <li><strong>PagerDuty</strong> — Alerts and incidents</li>
+        <li><strong>Asana</strong> — Task management</li>
+      </ul>
+      <p>Users can select from thousands of actions across built-in libraries and open standards integrations with <strong>OpenAPI</strong> or <strong>Model Context Protocol (MCP)</strong>.</p>
+      
+      <h3>Secure Access</h3>
+      <p>Connect users to Quick using:</p>
+      <ul>
+        <li><strong>AWS IAM Identity Center</strong> — Centralized access management</li>
+        <li><strong>Identity Federation through IAM</strong> — Federate with existing identity providers</li>
+      </ul>
+      <p>See the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/setting-up-sso-admin.html" target="_blank" rel="noopener">SSO setup documentation</a> for details.</p>
+      
+      <h3>Web Search and Regions</h3>
+      <p>The web search capability is securely hosted in AWS region(s). Cross-region calls may apply—if accessing Quick from regions requiring cross-region web search, you'll receive a notification. You can turn off web search as needed. Admins can disable web search for users in Quick Admin settings (custom permissions).</p>
+      
+      <h3>Watch: Admin Setup and Permissions</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=ZXvAmXQQ38U" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/ZXvAmXQQ38U/hqdefault.jpg" alt="The Admin Experience - Setting Up Access and Permissions" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">The Admin Experience — 47-min deep dive on provisioning, IAM Identity Center, SSO, and custom permissions</p>
+      </div>
+
+      <h3>Official AWS documentation</h3>
+      <p class="doc-intro">Integrations and governance are covered across these guides in the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener">Amazon Quick User Guide</a>:</p>
+      <ul class="doc-links">
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/working-with-integrations.html" target="_blank" rel="noopener">Work with integrations in Amazon Quick</a> — Connect apps and data sources</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/int-actions-types.html" target="_blank" rel="noopener">Types of actions</a> — On-demand vs automated actions</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connector-apis.html" target="_blank" rel="noopener">Action connector APIs</a> — Programmatic connector management</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/rest-api-integration.html" target="_blank" rel="noopener">REST API connection integration</a> — Custom REST integrations</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/setting-up-sso-admin.html" target="_blank" rel="noopener">Setting up SSO for Amazon Quick</a> — Identity and sign-in</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/managing-users.html" target="_blank" rel="noopener">Managing user access</a> — Roles and assignments</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/permissions.html" target="_blank" rel="noopener">Permissions in Amazon Quick</a> — Policies and custom profiles</li>
+      </ul>
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=ZXvAmXQQ38U" target="_blank" rel="noopener">The admin experience — access and permissions</a> — Deep dive (long form)</li>
+      </ul>
+    `
+  },
+  {
+    id: 9,
+    title: "Getting Started",
+    content: `
+      <h3>Availability</h3>
+      <p>At launch, Quick is available in <strong>4 AWS Regions</strong>:</p>
+      <ul>
+        <li>US East (N. Virginia)</li>
+        <li>US West (Oregon)</li>
+        <li>Asia Pacific (Sydney)</li>
+        <li>Europe (Ireland)</li>
+      </ul>
+      <p>See the <a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html" target="_blank" rel="noopener">Quick documentation</a> for feature availability by region.</p>
+      
+      <h3>For Existing QuickSight Customers</h3>
+      <p>Amazon QuickSight customers will be upgraded to Quick Suite—a unified digital workspace that includes all existing QuickSight BI capabilities (now "Quick Sight") plus new agentic AI capabilities. Your data connectivity, user access, content, security controls, permissions, and privacy settings remain the same. No data is moved, migrated, or changed.</p>
+      
+      <h3>Next steps (AWS)</h3>
+      <ul class="doc-links">
+        <li><a href="https://aws.amazon.com/quicksuite/getting-started/" target="_blank" rel="noopener">Getting started with Amazon Quick Suite</a> — AWS console and setup hub</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/setting-up.html" target="_blank" rel="noopener">Setting up Amazon Quick</a> — User guide: subscribe and configure</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/signing-in.html" target="_blank" rel="noopener">Signing in to Amazon Quick</a> — Sign-in options</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/what-is.html" target="_blank" rel="noopener">What is Amazon Quick?</a> — Overview and related services</li>
+        <li><a href="https://docs.aws.amazon.com/quicksuite/latest/userguide/" target="_blank" rel="noopener">Amazon Quick User Guide</a> — Full documentation home</li>
+        <li><a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html" target="_blank" rel="noopener">Amazon Quick Sight API Reference</a> — APIs for Quick Sight and related operations</li>
+      </ul>
+      
+      <h3>Watch: Get started with Quick Suite</h3>
+      <div class="media-block">
+        <a href="https://www.youtube.com/watch?v=ZXvAmXQQ38U" target="_blank" rel="noopener" class="video-link">
+          <img src="https://img.youtube.com/vi/ZXvAmXQQ38U/hqdefault.jpg" alt="Getting Started with Amazon Quick Suite" class="module-thumbnail" loading="lazy">
+          <span class="play-btn">▶ Watch on YouTube</span>
+        </a>
+        <p class="media-caption">Admin setup and first steps — create your Quick instance and add users</p>
+      </div>
+
+      <h3>Videos (AWS on YouTube)</h3>
+      <ul class="doc-links">
+        <li><a href="https://www.youtube.com/watch?v=ZXvAmXQQ38U" target="_blank" rel="noopener">The admin experience: setting up access and permissions</a> — Learning Series (setup, SSO, permissions)</li>
+        <li><a href="https://www.youtube.com/watch?v=duccb_K1seQ" target="_blank" rel="noopener">Introducing Amazon Quick Suite | Your agentic teammate</a> — Platform introduction before you configure integrations</li>
+      </ul>
+    `
+  }
+];
+
+// Quick Suite Tutorial — module navigation and UI
+document.addEventListener('DOMContentLoaded', function() {
+  const moduleGrid = document.getElementById('module-grid');
+  const moduleView = document.getElementById('module-view');
+  const moduleViewTitle = moduleView.querySelector('.module-view-title');
+  const moduleViewContent = moduleView.querySelector('.module-view-content');
+  const backBtn = moduleView.querySelector('.back-to-modules');
+
+  // Show module content
+  function showModule(moduleId) {
+    const module = MODULES.find(m => m.id === parseInt(moduleId, 10));
+    if (!module) return;
+
+    moduleViewTitle.textContent = module.title;
+    moduleViewContent.innerHTML = module.content;
+    moduleView.classList.remove('hidden');
+    document.body.classList.add('module-view-active');
+    moduleView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Track progress (optional)
+    try {
+      const completed = JSON.parse(localStorage.getItem('quicksuite-tutorial-completed') || '[]');
+      if (!completed.includes(moduleId)) {
+        completed.push(moduleId);
+        localStorage.setItem('quicksuite-tutorial-completed', JSON.stringify(completed));
+      }
+      updateModuleCards();
+    } catch (e) {}
+  }
+
+  // Hide module view
+  function hideModuleView() {
+    moduleView.classList.add('hidden');
+    document.body.classList.remove('module-view-active');
+    window.location.hash = '#modules';
+  }
+
+  // Mark completed modules visually
+  function updateModuleCards() {
+    try {
+      const completed = JSON.parse(localStorage.getItem('quicksuite-tutorial-completed') || '[]');
+      document.querySelectorAll('.module-card').forEach(card => {
+        const id = card.getAttribute('data-module');
+        card.classList.toggle('completed', completed.includes(id));
+      });
+    } catch (e) {}
+  }
+
+  // Module card clicks
+  if (moduleGrid) {
+    moduleGrid.addEventListener('click', function(e) {
+      const card = e.target.closest('.module-card');
+      const btn = e.target.closest('.module-btn');
+      if (card && e.target.closest('.module-card')) {
+        const moduleId = card.getAttribute('data-module');
+        showModule(moduleId);
+        window.location.hash = `#module-${moduleId}`;
+      }
+    });
+  }
+
+  // Search modules by topic or keyword
+  const searchInput = document.getElementById('module-search');
+  const searchResultsMsg = document.getElementById('search-results-msg');
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+  function filterModules(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.style.display = '';
+      });
+      if (searchResultsMsg) searchResultsMsg.style.display = 'none';
+      return;
+    }
+    const matches = [];
+    MODULES.forEach(function(m) {
+      const titleMatch = m.title.toLowerCase().includes(q);
+      const contentText = stripHtml(m.content);
+      const contentMatch = contentText.toLowerCase().includes(q);
+      if (titleMatch || contentMatch) matches.push(m.id);
+    });
+    document.querySelectorAll('.module-card').forEach(card => {
+      const id = parseInt(card.getAttribute('data-module'), 10);
+      card.style.display = matches.includes(id) ? '' : 'none';
+    });
+    if (searchResultsMsg) {
+      searchResultsMsg.style.display = 'block';
+      searchResultsMsg.textContent = matches.length === 0
+        ? 'No tutorials match "' + query + '". Try different keywords.'
+        : matches.length + ' tutorial' + (matches.length === 1 ? '' : 's') + ' match your search.';
+      searchResultsMsg.classList.toggle('no-results', matches.length === 0);
+    }
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      filterModules(searchInput.value);
+    });
+    searchInput.addEventListener('search', function() {
+      if (searchInput.value === '') filterModules('');
+    });
+  }
+
+  // Back button
+  if (backBtn) {
+    backBtn.addEventListener('click', hideModuleView);
+  }
+
+  // Handle hash on load (deep link to module)
+  function checkHash() {
+    const hash = window.location.hash;
+    const match = hash.match(/#module-(\d+)/);
+    if (match) {
+      showModule(match[1]);
+    } else if (moduleView && !moduleView.classList.contains('hidden')) {
+      hideModuleView();
+    }
+  }
+
+  window.addEventListener('hashchange', checkHash);
+  checkHash();
+  updateModuleCards();
+
+  // Mobile nav
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      navToggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+    });
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // Smooth scroll for # links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#' || href === '#home' || href === '#modules' || href === '#resources') {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+});
+
+    </script>
+</body>
+</html>
